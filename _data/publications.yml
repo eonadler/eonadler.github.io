@@ -7,23 +7,56 @@
 #             ucsd (GalaxyHalo Group) | affiliated (affiliated postdoc from another group; not in the GalaxyHalo Group view)
 #             | grant (COZMIC Collaboration) | coadvised (co-advised students and earlier mentees)
 #   topics:   any of sidm, beyondcdm, satellites, lensing, simulations, galform, lss
-#   status:   published | submitted (under review; listed first, unnumbered)
+#   status:   published | inpress (accepted; numbered with the refereed papers) | submitted (under review; listed first, unnumbered)
 #   line:     cozmic for COZMIC papers
 #   kind:     astro | interdisciplinary
 #   cited100: true for papers with >=100 Google Scholar citations (per CV)
 # Authors use **E. O. Nadler** for bold. Newest first; order within a year is preserved.
 
+- title: "The Sensitivity of Gamma-Ray Searches for Dark Matter Annihilation in Milky Way Dwarf Galaxies: the LSST Era and Beyond"
+  authors: "I. Chavez, A. Ghosh, C. Kelso, D. Hooper, A. Drlica-Wagner, and **E. O. Nadler**"
+  year: 2026
+  venue: "PRD, submitted"
+  url: "https://arxiv.org/abs/2611.31130"
+  arxiv: "2611.31130"
+  status: submitted
+  kind: astro
+  role: coauthor
+  topics: [satellites]
+
+- title: "Map-Level Inference of Primordial Gravitational Waves from the CMB with Spherical Neural Networks"
+  authors: "A. I. Lonappan, A. E. Bayer, B. Keating, K. Arnold, G. Puglisi, and **E. O. Nadler**"
+  year: 2026
+  venue: "PRX, submitted"
+  url: "https://arxiv.org/abs/2611.24939"
+  arxiv: "2611.24939"
+  status: submitted
+  kind: astro
+  role: coauthor
+  topics: [lss]
+
 - title: "Dark Matter Constraints from Small-Scale Cosmic Structure"
   authors: "**E. O. Nadler**, K. K. Rogers, and A. Drlica-Wagner"
   year: 2026
-  venue: "Rev. Mod. Phys., submitted"
+  venue: "Rev. Mod. Phys., in press"
   url: "https://arxiv.org/abs/2607.28564"
   arxiv: "2607.28564"
-  status: submitted
+  status: inpress
   kind: astro
   role: first
   topics: [beyondcdm, satellites, lensing]
   featured: true
+
+- title: "Shaping the Milky Way. II. The dark matter halo's response to the LMC's passage in a cosmological context"
+  authors: "E. Darragh-Ford & N. Garavito-Camargo et al. (incl. **E. O. Nadler**)"
+  year: 2026
+  venue: "ApJ, in press"
+  url: "https://arxiv.org/abs/2511.02031"
+  arxiv: "2511.02031"
+  status: inpress
+  kind: astro
+  role: coauthor
+  topics: [satellites]
 
 - title: "Searching for Dense Perturbers in Cold Dark Matter Simulations"
   authors: "X. Zhang, H.-B. Yu, D. Kong, and **E. O. Nadler**"
@@ -105,7 +138,7 @@
 - title: "A Unified Halo Mass Function Across Dark Matter Models from High-Resolution Multi-Scale Simulations"
   authors: "A. Benson, **E. O. Nadler**, X. Du, and V. Gluscevic"
   year: 2026
-  venue: "OJAp, 9, 177087"
+  venue: "OJAp, 9, 170877"
   url: "https://astro.theoj.org/article/170877-a-unified-halo-mass-function-across-dark-matter-models-from-high-resolution-multi-scale-simulations"
   status: published
   kind: astro
@@ -113,7 +146,7 @@
   role: coauthor
   topics: [beyondcdm, simulations]
 
-- title: "MARVELously Dark: the density profile evolution of dwarf halos in velocity-dependent SIDM"
+- title: "MARVELously Dark: the gravothermal evolution of dwarf halos in velocity-dependent SIDM"
   authors: "A. Engelhardt, F. Munshi, A. H. G. Peter, **E. O. Nadler**, A. Cruz, A. M. Brooks, Z. Carton Zeng, T. R. Quinn, and B. Keith"
   year: 2026
   venue: "JCAP, 8, 059"
@@ -180,17 +213,6 @@
   context: ucsd
   group: true
   topics: [simulations, lss]
-
-- title: "Shaping the Milky Way. II. The dark matter halo's response to the LMC's passage in a cosmological context"
-  authors: "E. Darragh-Ford & N. Garavito-Camargo et al. (incl. **E. O. Nadler**)"
-  year: 2025
-  venue: "ApJ, submitted"
-  url: "https://arxiv.org/abs/2511.02031"
-  arxiv: "2511.02031"
-  status: submitted
-  kind: astro
-  role: coauthor
-  topics: [satellites]
 
 - title: "The SAGA Survey. VI. The Size–Mass Relation for Low-mass Galaxies Across Environments"
   authors: "Y. Asali et al. (SAGA Survey, incl. **E. O. Nadler**)"
