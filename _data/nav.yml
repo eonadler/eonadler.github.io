@@ -1,9 +1,12 @@
 # Top navigation, in order. `label` is the short text shown in the bar.
 - title: Research
+  primary: true
   url: /research.html
 - title: Group
+  primary: true
   url: /group.html
 - title: Publications
+  primary: true
   url: /publications.html
 - title: Teaching & Mentoring
   label: Teaching
@@ -17,4 +20,5 @@
 - title: Interdisciplinary
   url: /interdisciplinary.html
 - title: Visualizations
+  primary: true
   url: /visualizations.html

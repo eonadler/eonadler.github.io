@@ -20,10 +20,12 @@ hero: /assets/img/web/host-cluster.jpg
         <button type="button" data-show="all" aria-pressed="true">All</button>
         <button type="button" data-show="first" aria-pressed="false">First author</button>
       </div>
+      <label class="paper-search"><span class="visually-hidden">Search papers by title, author, or year</span>{% include icon.html name="search" %}<input type="search" id="paper-query" placeholder="Title, author, or year"></label>
       <label class="check"><input type="checkbox" id="pub-review"> Papers under review</label>
     </div>
   </div>
   <div class="wrap">
+    <p class="paper-count" id="paper-count" role="status" aria-live="polite"></p>
     <p id="pub-empty" hidden class="muted" style="padding:30px 0">No papers match.</p>
     {%- assign review = astro | where: "status", "submitted" -%}
     <div class="pub-group" id="under-review">

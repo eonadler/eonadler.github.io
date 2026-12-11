@@ -13,6 +13,20 @@
 #   cited100: true for papers with >=100 Google Scholar citations (per CV)
 # Authors use **E. O. Nadler** for bold. Newest first; order within a year is preserved.
 
+- title: "The Cooling Curve is All You Need: An Effective Framework for Weakly Dissipative Self-Interacting Dark Matter and Dissipation-Accelerated Core Collapse"
+  authors: "S. Roy and **E. O. Nadler**"
+  year: 2026
+  venue: "Physics of the Dark Universe, submitted"
+  url: "https://arxiv.org/abs/2612.15647"
+  arxiv: "2612.15647"
+  status: submitted
+  kind: astro
+  role: mentee
+  mentee: Roy
+  context: ucsd
+  group: true
+  topics: [sidm, simulations]
+
 - title: "The Sensitivity of Gamma-Ray Searches for Dark Matter Annihilation in Milky Way Dwarf Galaxies: the LSST Era and Beyond"
   authors: "I. Chavez, A. Ghosh, C. Kelso, D. Hooper, A. Drlica-Wagner, and **E. O. Nadler**"
   year: 2026

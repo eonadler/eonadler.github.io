@@ -6,9 +6,17 @@
     </a>
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
-        {%- for item in site.data.nav %}
-        <li><a href="{{ item.url | relative_url }}" title="{{ item.title }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label | default: item.title }}</a></li>
+        {%- assign primary_links = site.data.nav | where: "primary", true -%}
+        {%- for item in primary_links %}
+        <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {%- endfor %}
+        <li class="more-item"><details class="nav-more" id="nav-more">
+          <summary>More</summary><ul>
+          {% for item in site.data.nav %}{% unless item.primary %}
+            <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endunless %}{% endfor %}
+          </ul>
+        </details></li>
         <li><a class="nav-cv" href="{{ site.links.cv | relative_url }}">CV</a></li>
       </ul>
     </nav>

@@ -15,15 +15,32 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  /* ---------------------------------------------------------- nav: mobile menu, over-hero state */
-  var nav = $('#nav'), menuBtn = $('#menu-btn');
-  if (menuBtn) menuBtn.addEventListener('click', function () {
-    var open = nav.getAttribute('data-menu') !== 'open';
+  /* Site navigation */
+  var nav = $('#nav'), menuBtn = $('#menu-btn'), more = $('#nav-more');
+  function setMenu(open) {
     nav.setAttribute('data-menu', open ? 'open' : 'closed');
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) more.open = false;
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
   });
-  $$('#nav-links a').forEach(function (a) { a.addEventListener('click', function () { if (nav) nav.setAttribute('data-menu', 'closed'); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav) nav.setAttribute('data-menu', 'closed'); });
+  document.addEventListener('click', function (event) {
+    if (!nav.contains(event.target) || event.target.closest('#nav-links a')) setMenu(false);
+    else if (!more.contains(event.target)) more.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (more.open) {
+      more.open = false;
+      $('summary', more).focus();
+    } else if (menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+
   var hero = $('.zoom') || $('.page-hero');
   function updateNav() {
     if (!nav || !hero) return;
@@ -226,30 +243,50 @@
     var review = $('#pub-review');
     var params = new URLSearchParams(location.search);
     var state = { show: ['all', 'first'].indexOf(params.get('show')) >= 0 ? params.get('show') : 'all', review: params.get('review') === '1' };
+    var query = $('#paper-query');
+    var count = $('#paper-count');
+    query.value = params.get('q') || '';
     review.checked = state.review;
+    function normalize(value) {
+      return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-–—]/g, ' ');
+    }
+    var searchable = new Map(items.map(function (li) {
+      var copy = li.cloneNode(true);
+      var number = $('.pub-num', copy);
+      if (number) number.remove();
+      return [li, normalize(copy.textContent + ' ' + li.dataset.year)];
+    }));
+    var terms = [];
 
     function matches(li) {
       if (!state.review && li.getAttribute('data-status') === 'submitted') return false;
       if (state.show === 'first' && li.getAttribute('data-role') !== 'first') return false;
-      return true;
+      return terms.every(function (term) { return searchable.get(li).includes(term); });
     }
     function apply() {
+      terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
       var n = 0;
       items.forEach(function (li) { var m = matches(li); li.hidden = !m; if (m) n++; });
       groups.forEach(function (g) { g.hidden = !$$('.pub', g).some(function (li) { return !li.hidden; }); });
       $('#pub-empty').hidden = n > 0;
-      // number the refereed papers in the current view, so each filter shows its own count
-      var shown = items.filter(function (li) { return !li.hidden && li.getAttribute('data-status') !== 'submitted'; });
+      count.textContent = n + (n === 1 ? ' paper' : ' papers');
+      // Preserve citation numbers within an authorship view while a reader types.
+      var shown = items.filter(function (li) {
+        return li.dataset.status !== 'submitted' && (state.show === 'all' || li.dataset.role === 'first');
+      });
       shown.forEach(function (li, i) { var num = $('.pub-num', li); if (num) num.textContent = '(' + (shown.length - i) + ')'; });
       $$('[data-show]', app).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === state.show)); });
       app.setAttribute('data-view', state.show);
-      var p = new URLSearchParams();
+      var p = new URLSearchParams(location.search);
+      ['show', 'review', 'q'].forEach(function (key) { p.delete(key); });
+      if (query.value.trim()) p.set('q', query.value.trim());
       if (state.show !== 'all') p.set('show', state.show);
       if (state.review) p.set('review', '1');
       var qs = p.toString();
-      try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
+      try { history.replaceState(null, '', (qs ? '?' + qs : location.href.split(/[?#]/)[0]) + location.hash); } catch (e) {}
     }
     $$('[data-show]', app).forEach(function (b) { b.addEventListener('click', function () { state.show = b.getAttribute('data-show'); apply(); }); });
+    query.addEventListener('input', apply);
     review.addEventListener('change', function () { state.review = review.checked; apply(); });
     apply();
   }
