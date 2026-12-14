@@ -5,6 +5,7 @@
 
 postdocs:
   - name: Sandip Roy
+    ads_query: 'author:"Roy, Sandip"'
     cite: "S. Roy"
     role: Postdoctoral scholar
     honors: [Astronomy & Astrophysics and Schmidt AI in Sciences Postdoctoral Fellow]
@@ -58,6 +59,7 @@ coadvised:
     link: https://physics.ucsd.edu/people/profile?id=okotrach
     project: Omar is studying sterile neutrino dark matter production mechanisms and astrophysical constraints.
   - name: Shahed Shayan Arani
+    ads_query: '(author:"Arani, Shahed" OR author:"Shayan Arani, Shahed")'
     cite: "S. Shayan Arani"
     role: Physics Ph.D. student
     link: https://physics.ucsd.edu/people/profile?id=sshayanarani
@@ -83,7 +85,7 @@ undergrads:
 alumni:
   - name: Devontae Baxter
     cite: "D. C. Baxter"
-    role: Affiliated postdoc (Coil group), NSF AAPF & UC Chancellor's Postdoctoral Fellow
+    role: Affiliated postdoc, NSF AAPF & UC Chancellor's Postdoctoral Fellow
     years: 2024–2026
     next: Princeton, Future Faculty in the Physical Sciences Fellow
     link: https://sentientstarstuff.github.io/

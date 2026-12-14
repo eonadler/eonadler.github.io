@@ -28,7 +28,7 @@ hero: /assets/img/web/host-mw.jpg
           <a class="person-name" href="{{ m.link }}">{{ m.name }}</a>
           <div class="person-role">{{ m.role }}{% if m.since %}, from {{ m.since }}{% endif %}</div>
           {%- if m.honors %}<div class="person-role">{{ m.honors | join: ' · ' }}</div>{% endif %}
-          <p>{{ m.project }}</p>
+          <p>{{ m.project }}{% if m.ads_query %} <a href="https://ui.adsabs.harvard.edu/search/q={{ m.ads_query | url_encode | replace: '+', '%20' }}%20AND%20author%3A%22Nadler%2C%20Ethan%22&amp;sort=date%20desc">our papers</a>{% endif %}</p>
         </div>
       </article>
       {%- endfor %}
@@ -51,7 +51,7 @@ hero: /assets/img/web/host-mw.jpg
         <h3>Co-advised graduate students</h3>
         <ul class="plain">
           {%- for m in g.coadvised %}
-          <li><a class="who" href="{{ m.link }}">{{ m.name }}</a> <span class="muted">— {{ m.role }}. {{ m.project }}</span></li>
+          <li><a class="who" href="{{ m.link }}">{{ m.name }}</a> <span class="muted">— {{ m.role }}. {{ m.project }}{% if m.ads_query %} <a href="https://ui.adsabs.harvard.edu/search/q={{ m.ads_query | url_encode | replace: '+', '%20' }}%20AND%20author%3A%22Nadler%2C%20Ethan%22&amp;sort=date%20desc">our papers</a>{% endif %}</span></li>
           {%- endfor %}
         </ul>
       </div>
