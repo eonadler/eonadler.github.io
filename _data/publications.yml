@@ -13,6 +13,20 @@
 #   cited100: true for papers with >=100 Google Scholar citations (per CV)
 # Authors use **E. O. Nadler** for bold. Newest first; order within a year is preserved.
 
+- title: "Dark Matter Polytonality: Signatures of Fractional Self-Interacting Dark Matter on Halo Structure"
+  authors: "S. Shayan Arani, S. Roy, and **E. O. Nadler**"
+  year: 2026
+  venue: "PRD, submitted"
+  url: "https://arxiv.org/abs/2612.17819"
+  arxiv: "2612.17819"
+  status: submitted
+  kind: astro
+  role: mentee
+  mentee: Shayan Arani
+  context: ucsd
+  group: true
+  topics: [sidm, simulations]
+
 - title: "The Cooling Curve is All You Need: An Effective Framework for Weakly Dissipative Self-Interacting Dark Matter and Dissipation-Accelerated Core Collapse"
   authors: "S. Roy and **E. O. Nadler**"
   year: 2026
