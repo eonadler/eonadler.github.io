@@ -9,7 +9,7 @@ hero: /assets/img/web/host-cluster.jpg
 
 <section class="section" style="padding-bottom:0">
   <div class="wrap">
-    <p class="narrow">Refereed journal publications are listed by year below. For a list including white papers, please see my <a href="{{ site.links.cv | relative_url }}">CV</a>, <a href="{{ site.links.scholar }}">Google Scholar</a>, <a href="{{ site.links.ads }}">ADS</a>, or <a href="{{ site.links.arxiv }}">arXiv</a>. Members of my group are highlighted in purple. Interdisciplinary papers are on the <a href="{{ '/interdisciplinary.html' | relative_url }}">interdisciplinary page</a>.</p>
+    <p class="narrow">Papers in press are listed first, followed by published papers by year. For a list including white papers, please see my <a href="{{ site.links.cv | relative_url }}">CV</a>, <a href="{{ site.links.scholar }}">Google Scholar</a>, <a href="{{ site.links.ads }}">ADS</a>, or <a href="{{ site.links.arxiv }}">arXiv</a>. Members of my group are highlighted in purple. Interdisciplinary papers are on the <a href="{{ '/interdisciplinary.html' | relative_url }}">interdisciplinary page</a>.</p>
   </div>
 </section>
 
@@ -34,7 +34,16 @@ hero: /assets/img/web/host-cluster.jpg
         {%- for p in review %}{% include pub.html p=p indent=true %}{% endfor %}
       </ul>
     </div>
-    {%- assign by_year = refereed | group_by: "year" -%}
+    {%- assign in_press = refereed | where: "status", "inpress" -%}
+    {% if in_press.size > 0 %}
+    <div class="pub-group" id="in-press">
+      <h2>In press</h2>
+      <ul class="pub-list">
+        {%- for p in in_press %}{% include pub.html p=p num=num %}{% assign num = num | minus: 1 %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {%- assign by_year = refereed | where: "status", "published" | group_by: "year" -%}
     {%- for yr in by_year %}
     <div class="pub-group">
       <h2>{{ yr.name }}</h2>
