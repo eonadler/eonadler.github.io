@@ -102,10 +102,10 @@
 - title: "Linking orbital history to the quenching of isolated dwarf galaxies"
   authors: "S. Um, D. C. Baxter, and **E. O. Nadler**"
   year: 2026
-  venue: "OJAp, in press"
-  url: "https://arxiv.org/abs/2609.04385"
+  venue: "OJAp, 9, 176727"
+  url: "https://astro.theoj.org/article/176727-linking-orbital-history-to-the-quenching-of-isolated-dwarf-galaxies"
   arxiv: "2609.04385"
-  status: inpress
+  status: published
   kind: astro
   role: mentee
   mentee: Um
